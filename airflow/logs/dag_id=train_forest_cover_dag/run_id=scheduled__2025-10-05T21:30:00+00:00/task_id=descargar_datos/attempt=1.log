@@ -1,0 +1,26 @@
+[2025-10-05T21:35:00.999+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-10-05T21:35:01.010+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: train_forest_cover_dag.descargar_datos scheduled__2025-10-05T21:30:00+00:00 [queued]>
+[2025-10-05T21:35:01.014+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: train_forest_cover_dag.descargar_datos scheduled__2025-10-05T21:30:00+00:00 [queued]>
+[2025-10-05T21:35:01.014+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2025-10-05T21:35:01.019+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): descargar_datos> on 2025-10-05 21:30:00+00:00
+[2025-10-05T21:35:01.025+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=12307) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2025-10-05T21:35:01.025+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'train_forest_cover_dag', 'descargar_datos', 'scheduled__2025-10-05T21:30:00+00:00', '--job-id', '316', '--raw', '--subdir', 'DAGS_FOLDER/train_model_dag.py', '--cfg-path', '/tmp/tmpc_ve9i28']
+[2025-10-05T21:35:01.026+0000] {standard_task_runner.py:63} INFO - Started process 12316 to run task
+[2025-10-05T21:35:01.026+0000] {standard_task_runner.py:91} INFO - Job 316: Subtask descargar_datos
+[2025-10-05T21:35:01.043+0000] {task_command.py:426} INFO - Running <TaskInstance: train_forest_cover_dag.descargar_datos scheduled__2025-10-05T21:30:00+00:00 [running]> on host cb4a43040983
+[2025-10-05T21:35:01.081+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='juan_ruiz' AIRFLOW_CTX_DAG_ID='train_forest_cover_dag' AIRFLOW_CTX_TASK_ID='descargar_datos' AIRFLOW_CTX_EXECUTION_DATE='2025-10-05T21:30:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-10-05T21:30:00+00:00'
+[2025-10-05T21:35:01.083+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-10-05T21:35:01.110+0000] {logging_mixin.py:188} INFO - 📘 Último batch registrado: 6
+[2025-10-05T21:35:01.714+0000] {logging_mixin.py:188} INFO - ⏳ Mismo batch (6), esperando 60 s antes de reintentar (1/5)...
+[2025-10-05T21:36:02.288+0000] {logging_mixin.py:188} INFO - ⏳ Mismo batch (6), esperando 60 s antes de reintentar (2/5)...
+[2025-10-05T21:37:02.838+0000] {logging_mixin.py:188} INFO - ✅ Nuevo batch detectado: 7
+[2025-10-05T21:37:02.857+0000] {logging_mixin.py:188} INFO - ⚠️ Primera fila eliminada (encabezado repetido detectado).
+[2025-10-05T21:37:02.858+0000] {logging_mixin.py:188} INFO - ✅ Lote 7 descargado con 5809 filas.
+[2025-10-05T21:37:02.870+0000] {logging_mixin.py:188} INFO - 📈 Se agregaron 5809 filas nuevas. Total acumulado: 40663.
+[2025-10-05T21:37:02.975+0000] {logging_mixin.py:188} INFO - 💾 Guardado exitoso (40663 filas totales).
+[2025-10-05T21:37:02.978+0000] {python.py:237} INFO - Done. Returned value was: None
+[2025-10-05T21:37:02.979+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-10-05T21:37:02.987+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=train_forest_cover_dag, task_id=descargar_datos, run_id=scheduled__2025-10-05T21:30:00+00:00, execution_date=20251005T213000, start_date=20251005T213501, end_date=20251005T213702
+[2025-10-05T21:37:03.000+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2025-10-05T21:37:03.016+0000] {taskinstance.py:3503} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2025-10-05T21:37:03.017+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

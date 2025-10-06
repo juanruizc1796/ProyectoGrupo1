@@ -1,0 +1,82 @@
+[2025-10-05T20:45:05.827+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-10-05T20:45:05.840+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: train_forest_cover_dag.entrenar_modelo scheduled__2025-10-05T20:40:00+00:00 [queued]>
+[2025-10-05T20:45:05.844+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: train_forest_cover_dag.entrenar_modelo scheduled__2025-10-05T20:40:00+00:00 [queued]>
+[2025-10-05T20:45:05.844+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2025-10-05T20:45:05.850+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): entrenar_modelo> on 2025-10-05 20:40:00+00:00
+[2025-10-05T20:45:05.860+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=10303) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2025-10-05T20:45:05.861+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'train_forest_cover_dag', 'entrenar_modelo', 'scheduled__2025-10-05T20:40:00+00:00', '--job-id', '291', '--raw', '--subdir', 'DAGS_FOLDER/train_model_dag.py', '--cfg-path', '/tmp/tmpbvnvmepa']
+[2025-10-05T20:45:05.861+0000] {standard_task_runner.py:91} INFO - Job 291: Subtask entrenar_modelo
+[2025-10-05T20:45:05.861+0000] {standard_task_runner.py:63} INFO - Started process 10312 to run task
+[2025-10-05T20:45:05.881+0000] {task_command.py:426} INFO - Running <TaskInstance: train_forest_cover_dag.entrenar_modelo scheduled__2025-10-05T20:40:00+00:00 [running]> on host cb4a43040983
+[2025-10-05T20:45:05.917+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='juan_ruiz' AIRFLOW_CTX_DAG_ID='train_forest_cover_dag' AIRFLOW_CTX_TASK_ID='entrenar_modelo' AIRFLOW_CTX_EXECUTION_DATE='2025-10-05T20:40:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-10-05T20:40:00+00:00'
+[2025-10-05T20:45:05.918+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-10-05T20:45:05.940+0000] {logging_mixin.py:188} INFO - 📊 Datos cargados tras limpieza: (23239, 14)
+[2025-10-05T20:45:05.942+0000] {logging_mixin.py:188} INFO - 🔢 10 columnas numéricas | 🏷️ 2 categóricas
+[2025-10-05T20:45:07.724+0000] {logging_mixin.py:188} INFO - 🏁 Accuracy: 0.959 | F1: 0.958 | Datos: 23239 filas
+[2025-10-05T20:45:07.788+0000] {logging_mixin.py:188} WARNING - 2025/10/05 20:45:07 WARNING ***.utils.git_utils: Failed to import Git (the Git executable is probably not on your PATH), so Git SHA is not available. Error: Failed to initialize: Bad git executable.
+The git executable must be specified in one of the following ways:
+    - be included in your $PATH
+    - be set via $GIT_PYTHON_GIT_EXECUTABLE
+    - explicitly set via git.refresh(<full-path-to-git-executable>)
+
+All git commands will error until this is rectified.
+
+This initial message can be silenced or aggravated in the future by setting the
+$GIT_PYTHON_REFRESH environment variable. Use one of the following values:
+    - quiet|q|silence|s|silent|none|n|0: for no message or exception
+    - warn|w|warning|log|l|1: for a warning message (logging level CRITICAL, displayed by default)
+    - error|e|exception|raise|r|2: for a raised exception
+
+Example:
+    export GIT_PYTHON_REFRESH=quiet
+[2025-10-05T20:45:10.942+0000] {credentials.py:1147} INFO - Found credentials in environment variables.
+[2025-10-05T20:45:11.314+0000] {logging_mixin.py:188} WARNING - 2025/10/05 20:45:11 WARNING ***.models.model: Input example should be provided to infer model signature if the model signature is not provided when logging the model.
+[2025-10-05T20:45:11.324+0000] {logging_mixin.py:188} WARNING - 2025/10/05 20:45:11 INFO ***.tracking._tracking_service.client: 🏃 View run rf_batch_3 at: http://***:5050/#/experiments/1/runs/a647d94105104b12b5b8d8ebf39fabdf.
+[2025-10-05T20:45:11.324+0000] {logging_mixin.py:188} WARNING - 2025/10/05 20:45:11 INFO ***.tracking._tracking_service.client: 🧪 View experiment at: http://***:5050/#/experiments/1.
+[2025-10-05T20:45:11.372+0000] {python.py:237} INFO - Done. Returned value was: None
+[2025-10-05T20:45:11.372+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-10-05T20:45:11.376+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=train_forest_cover_dag, task_id=entrenar_modelo, run_id=scheduled__2025-10-05T20:40:00+00:00, execution_date=20251005T204000, start_date=20251005T204505, end_date=20251005T204511
+[2025-10-05T20:45:11.413+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2025-10-05T20:45:11.421+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-10-05T20:45:11.422+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
+[2025-10-05T20:47:29.069+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-10-05T20:47:29.081+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: train_forest_cover_dag.entrenar_modelo scheduled__2025-10-05T20:40:00+00:00 [queued]>
+[2025-10-05T20:47:29.083+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: train_forest_cover_dag.entrenar_modelo scheduled__2025-10-05T20:40:00+00:00 [queued]>
+[2025-10-05T20:47:29.083+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2025-10-05T20:47:29.089+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): entrenar_modelo> on 2025-10-05 20:40:00+00:00
+[2025-10-05T20:47:29.094+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=10474) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2025-10-05T20:47:29.094+0000] {standard_task_runner.py:63} INFO - Started process 10483 to run task
+[2025-10-05T20:47:29.094+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'train_forest_cover_dag', 'entrenar_modelo', 'scheduled__2025-10-05T20:40:00+00:00', '--job-id', '293', '--raw', '--subdir', 'DAGS_FOLDER/train_model_dag.py', '--cfg-path', '/tmp/tmpph6cxfj3']
+[2025-10-05T20:47:29.095+0000] {standard_task_runner.py:91} INFO - Job 293: Subtask entrenar_modelo
+[2025-10-05T20:47:29.112+0000] {task_command.py:426} INFO - Running <TaskInstance: train_forest_cover_dag.entrenar_modelo scheduled__2025-10-05T20:40:00+00:00 [running]> on host cb4a43040983
+[2025-10-05T20:47:29.138+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='juan_ruiz' AIRFLOW_CTX_DAG_ID='train_forest_cover_dag' AIRFLOW_CTX_TASK_ID='entrenar_modelo' AIRFLOW_CTX_EXECUTION_DATE='2025-10-05T20:40:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-10-05T20:40:00+00:00'
+[2025-10-05T20:47:29.139+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-10-05T20:47:29.151+0000] {logging_mixin.py:188} INFO - 📊 Datos cargados tras limpieza: (5809, 14)
+[2025-10-05T20:47:29.153+0000] {logging_mixin.py:188} INFO - 🔢 10 columnas numéricas | 🏷️ 2 categóricas
+[2025-10-05T20:47:29.609+0000] {logging_mixin.py:188} INFO - 🏁 Accuracy: 0.904 | F1: 0.897 | Datos: 5809 filas
+[2025-10-05T20:47:29.641+0000] {logging_mixin.py:188} WARNING - 2025/10/05 20:47:29 WARNING ***.utils.git_utils: Failed to import Git (the Git executable is probably not on your PATH), so Git SHA is not available. Error: Failed to initialize: Bad git executable.
+The git executable must be specified in one of the following ways:
+    - be included in your $PATH
+    - be set via $GIT_PYTHON_GIT_EXECUTABLE
+    - explicitly set via git.refresh(<full-path-to-git-executable>)
+
+All git commands will error until this is rectified.
+
+This initial message can be silenced or aggravated in the future by setting the
+$GIT_PYTHON_REFRESH environment variable. Use one of the following values:
+    - quiet|q|silence|s|silent|none|n|0: for no message or exception
+    - warn|w|warning|log|l|1: for a warning message (logging level CRITICAL, displayed by default)
+    - error|e|exception|raise|r|2: for a raised exception
+
+Example:
+    export GIT_PYTHON_REFRESH=quiet
+[2025-10-05T20:47:31.864+0000] {credentials.py:1147} INFO - Found credentials in environment variables.
+[2025-10-05T20:47:32.020+0000] {logging_mixin.py:188} WARNING - 2025/10/05 20:47:32 WARNING ***.models.model: Input example should be provided to infer model signature if the model signature is not provided when logging the model.
+[2025-10-05T20:47:32.026+0000] {logging_mixin.py:188} WARNING - 2025/10/05 20:47:32 INFO ***.tracking._tracking_service.client: 🏃 View run rf_batch_1 at: http://***:5050/#/experiments/1/runs/04b4f145d89a4913ac31e108fdda7903.
+[2025-10-05T20:47:32.026+0000] {logging_mixin.py:188} WARNING - 2025/10/05 20:47:32 INFO ***.tracking._tracking_service.client: 🧪 View experiment at: http://***:5050/#/experiments/1.
+[2025-10-05T20:47:32.071+0000] {python.py:237} INFO - Done. Returned value was: None
+[2025-10-05T20:47:32.071+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-10-05T20:47:32.213+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=train_forest_cover_dag, task_id=entrenar_modelo, run_id=scheduled__2025-10-05T20:40:00+00:00, execution_date=20251005T204000, start_date=20251005T204729, end_date=20251005T204732
+[2025-10-05T20:47:32.251+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2025-10-05T20:47:32.257+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-10-05T20:47:32.258+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
